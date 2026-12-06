@@ -1,0 +1,910 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050d1b">
+<title>Biblioteca Nacional | Colombia</title>
+
+<style>
+:root {
+  --bg:#050d1b;
+  --panel:#0b192b;
+  --panel2:#10233a;
+  --gold:#e2bd70;
+  --gold2:#ffe2a0;
+  --white:#edf4ff;
+  --muted:#8295ad;
+  --pink:#a51d59;
+  --cyan:#69d9ed;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    linear-gradient(#28436313 1px,transparent 1px),
+    linear-gradient(90deg,#28436313 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+
+body:after {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:20;
+  opacity:.12;
+  background:repeating-linear-gradient(
+    transparent 0px,
+    transparent 3px,
+    #9ac7ff 4px
+  );
+}
+
+a { color:inherit; }
+
+header {
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:#050d1bed;
+  border-bottom:1px solid #e2bd7040;
+  backdrop-filter:blur(18px);
+}
+
+.header {
+  max-width:1250px;
+  margin:auto;
+  min-height:76px;
+  padding:12px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.flag {
+  width:39px;
+  height:27px;
+  overflow:hidden;
+  border-radius:3px;
+  box-shadow:0 0 15px #e2bd7050;
+}
+
+.flag div:first-child {
+  height:50%;
+  background:#fcd116;
+}
+
+.flag div:nth-child(2) {
+  height:25%;
+  background:#003893;
+}
+
+.flag div:last-child {
+  height:25%;
+  background:#ce1126;
+}
+
+.brand-text {
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1.4px;
+}
+
+.brand-text span {
+  display:block;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:4px;
+}
+
+nav {
+  display:flex;
+  gap:19px;
+  align-items:center;
+}
+
+nav a {
+  text-decoration:none;
+  color:#a7b7ca;
+  font-size:11px;
+  transition:.25s;
+}
+
+nav a:hover { color:var(--gold2); }
+
+.menu {
+  display:none;
+  background:transparent;
+  border:1px solid #e2bd7060;
+  color:var(--gold);
+  border-radius:5px;
+  padding:8px 12px;
+  font-size:20px;
+}
+
+main, footer { position:relative; z-index:1; }
+
+.hero {
+  min-height:620px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:75px 20px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at center,#17375a99,transparent 60%),
+    linear-gradient(180deg,#071528,#050d1b);
+}
+
+.hero:before,
+.hero:after {
+  content:"";
+  position:absolute;
+  width:380px;
+  height:380px;
+  border:1px solid #e2bd7025;
+  border-radius:50%;
+  animation:rotate 30s linear infinite;
+}
+
+.hero:after {
+  width:500px;
+  height:500px;
+  border-style:dashed;
+  animation:rotate 50s linear infinite reverse;
+}
+
+@keyframes rotate {
+  to { transform:rotate(360deg); }
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:800px;
+}
+
+.status {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid #69d9ed50;
+  background:#69d9ed0d;
+  color:var(--cyan);
+  padding:8px 15px;
+  border-radius:30px;
+  font-size:9px;
+  letter-spacing:2px;
+  margin-bottom:28px;
+}
+
+.dot {
+  width:7px;
+  height:7px;
+  background:#64edb2;
+  border-radius:50%;
+  box-shadow:0 0 12px #64edb2;
+  animation:pulse 1.7s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity:.3; }
+}
+
+.emblem {
+  width:95px;
+  height:95px;
+  margin:0 auto 25px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #e2bd70a0;
+  border-radius:50%;
+  background:linear-gradient(145deg,#183657,#071426);
+  box-shadow:0 0 35px #e2bd7030,inset 0 0 20px #e2bd7020;
+  font-size:38px;
+}
+
+.hero h1 {
+  font-size:clamp(34px,7vw,65px);
+  line-height:1.1;
+  letter-spacing:-2px;
+  margin-bottom:17px;
+}
+
+.hero h1 span {
+  color:var(--gold);
+  text-shadow:0 0 25px #e2bd7060;
+}
+
+.hero p {
+  max-width:610px;
+  margin:0 auto 28px;
+  color:#aabbd0;
+  font-size:14px;
+  line-height:1.9;
+}
+
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:9px;
+  margin-bottom:16px;
+}
+
+.buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.btn {
+  display:inline-block;
+  text-decoration:none;
+  padding:13px 21px;
+  border-radius:5px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.btn-gold {
+  background:linear-gradient(110deg,#bd9149,#ffe3a0);
+  color:#101b2b;
+  border:0;
+  box-shadow:0 0 20px #e2bd7030;
+}
+
+.btn-gold:hover { box-shadow:0 0 30px #e2bd7080; }
+
+.btn-outline {
+  border:1px solid #e2bd7070;
+  color:var(--gold);
+  background:#e2bd7009;
+}
+
+.btn-outline:hover { background:#e2bd7020; }
+
+.metrics {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid #e2bd7030;
+  border-bottom:1px solid #e2bd7030;
+  background:#091629;
+}
+
+.metric {
+  text-align:center;
+  padding:24px 10px;
+  border-right:1px solid #e2bd7025;
+}
+
+.metric:last-child { border:0; }
+
+.metric strong {
+  display:block;
+  color:var(--gold);
+  font-size:17px;
+  letter-spacing:1px;
+}
+
+.metric span {
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+section {
+  max-width:1200px;
+  margin:auto;
+  padding:80px 22px;
+}
+
+.section-head {
+  text-align:center;
+  margin-bottom:38px;
+}
+
+.section-head small {
+  color:var(--cyan);
+  letter-spacing:4px;
+  font-size:9px;
+}
+
+.section-head h2 {
+  font-size:30px;
+  margin:12px 0;
+}
+
+.section-head p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.departments {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.department {
+  min-height:210px;
+  padding:25px;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#112943,#091729);
+  border:1px solid #e2bd7030;
+  border-radius:9px;
+  transition:.3s;
+}
+
+.department:after {
+  content:"";
+  position:absolute;
+  width:110px;
+  height:110px;
+  border:1px solid #e2bd7018;
+  border-radius:50%;
+  right:-35px;
+  bottom:-45px;
+}
+
+.department:hover {
+  transform:translateY(-6px);
+  border-color:var(--gold);
+  box-shadow:0 0 28px #e2bd7018;
+}
+
+.number {
+  position:absolute;
+  top:17px;
+  right:18px;
+  color:#e2bd7050;
+  font-size:11px;
+}
+
+.icon {
+  font-size:29px;
+  margin-bottom:18px;
+}
+
+.department h3 {
+  color:var(--gold);
+  font-size:17px;
+  margin-bottom:9px;
+}
+
+.department p {
+  color:#9eafc3;
+  font-size:12px;
+  line-height:1.8;
+  margin-bottom:18px;
+}
+
+.department a {
+  font-size:9px;
+  color:var(--cyan);
+  text-decoration:none;
+  letter-spacing:1px;
+}
+
+.archive {
+  border:1px solid #69d9ed40;
+  border-radius:10px;
+  background:linear-gradient(130deg,#102a45,#081627);
+  padding:35px 25px;
+  text-align:center;
+  box-shadow:0 0 35px #69d9ed0c;
+}
+
+.archive h2 {
+  color:var(--gold);
+  font-size:24px;
+  margin-bottom:9px;
+}
+
+.archive p {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:22px;
+}
+
+.search {
+  max-width:600px;
+  margin:auto;
+  display:flex;
+  gap:8px;
+}
+
+.search input {
+  flex:1;
+  min-width:0;
+  background:#050d1b;
+  border:1px solid #69d9ed50;
+  border-radius:5px;
+  padding:14px;
+  color:white;
+  outline:none;
+}
+
+.search input:focus {
+  border-color:var(--gold);
+  box-shadow:0 0 12px #e2bd7020;
+}
+
+.search button {
+  border:0;
+  background:var(--gold);
+  color:#071426;
+  padding:12px 17px;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#result {
+  color:var(--cyan);
+  font-size:12px;
+  margin-top:17px;
+}
+
+.info {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:20px;
+}
+
+.info-box {
+  padding:22px;
+  background:#0b1a2d;
+  border:1px solid #e2bd7025;
+  border-radius:8px;
+}
+
+.info-box h3 {
+  color:var(--gold);
+  font-size:14px;
+  margin-bottom:8px;
+}
+
+.info-box p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+footer {
+  text-align:center;
+  background:#030914;
+  padding:35px 20px;
+  border-top:1px solid #e2bd7030;
+}
+
+footer strong {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+footer p {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:8px;
+}
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#000d;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.modal.active { display:flex; }
+
+.modal-content {
+  width:100%;
+  max-width:410px;
+  padding:28px;
+  background:#0c1e33;
+  border:1px solid var(--gold);
+  border-radius:10px;
+  box-shadow:0 0 40px #e2bd7030;
+}
+
+.modal-content h2 {
+  color:var(--gold);
+  margin-bottom:10px;
+}
+
+.modal-content p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  margin-bottom:17px;
+}
+
+.modal-content input {
+  width:100%;
+  padding:13px;
+  margin-bottom:12px;
+  background:#050d1b;
+  color:white;
+  border:1px solid #e2bd7040;
+  border-radius:5px;
+}
+
+.modal-content button {
+  width:100%;
+  padding:13px;
+  background:var(--gold);
+  color:#071426;
+  border:0;
+  border-radius:5px;
+  font-weight:bold;
+}
+
+.close {
+  float:right;
+  width:auto!important;
+  background:transparent!important;
+  color:var(--gold)!important;
+  font-size:22px;
+  cursor:pointer;
+}
+
+@media(max-width:850px) {
+  nav {
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    right:0;
+    padding:22px;
+    background:#071426;
+    border-bottom:1px solid #e2bd7040;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  nav.open { display:flex; }
+  .menu { display:block; }
+  .departments { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:540px) {
+  .hero { min-height:560px; }
+  .hero:before { width:280px;height:280px; }
+  .hero:after { width:350px;height:350px; }
+  .departments { grid-template-columns:1fr; }
+  .metrics { grid-template-columns:1fr; }
+  .metric { border-right:0;border-bottom:1px solid #e2bd7025; }
+  .info { grid-template-columns:1fr; }
+  .search { flex-direction:column; }
+  .search button { padding:14px; }
+  section { padding:60px 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header">
+    <div class="brand">
+      <div class="flag">
+        <div></div><div></div><div></div>
+      </div>
+      <div class="brand-text">
+        BIBLIOTECA NACIONAL
+        <span>REPÚBLICA DE COLOMBIA</span>
+      </div>
+    </div>
+
+    <button class="menu" onclick="toggleMenu()">☰</button>
+
+    <nav id="nav">
+      <a href="#inicio" onclick="closeMenu()">INICIO</a>
+      <a href="#areas" onclick="closeMenu()">ÁREAS</a>
+      <a href="#archivo" onclick="closeMenu()">ARCHIVO</a>
+      <a href="#institucion" onclick="closeMenu()">INSTITUCIÓN</a>
+      <a href="#" onclick="openModal();closeMenu()">ACCESO</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="inicio">
+    <div class="hero-content">
+
+      <div class="status">
+        <span class="dot"></span>
+        SISTEMA INSTITUCIONAL · COLOMBIA
+      </div>
+
+      <div class="emblem">🇨🇴</div>
+
+      <div class="eyebrow">CONOCIMIENTO · SOBERANÍA · FUTURO</div>
+
+      <h1>
+        BIBLIOTECA<br>
+        <span>NACIONAL</span>
+      </h1>
+
+      <p>
+        El centro estratégico de conocimiento de la República
+        de Colombia. Un espacio para preservar nuestra historia,
+        fortalecer nuestras instituciones y construir el futuro.
+      </p>
+
+      <div class="buttons">
+        <a class="btn btn-gold" href="#areas">EXPLORAR SISTEMA</a>
+        <button class="btn btn-outline" onclick="openModal()">
+          ACCESO CIUDADANO
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <strong>01 / COLOMBIA</strong>
+      <span>IDENTIDAD NACIONAL</span>
+    </div>
+    <div class="metric">
+      <strong>02 / CONOCIMIENTO</strong>
+      <span>DESARROLLO ESTRATÉGICO</span>
+    </div>
+    <div class="metric">
+      <strong>03 / WAR ERA</strong>
+      <span>PROYECTO NACIONAL</span>
+    </div>
+  </div>
+
+  <section id="areas">
+    <div class="section-head">
+      <small>RED INSTITUCIONAL NACIONAL</small>
+      <h2>Áreas de conocimiento</h2>
+      <p>Seis departamentos. Una sola visión nacional.</p>
+    </div>
+
+    <div class="departments">
+
+      <article class="department">
+        <span class="number">01</span>
+        <div class="icon">📚</div>
+        <h3>Academia</h3>
+        <p>Formación ciudadana, manuales, tutoriales y conocimiento.</p>
+        <a href="#archivo">EXPLORAR DEPARTAMENTO →</a>
+      </article>
+
+      <article class="department">
+        <span class="number">02</span>
+        <div class="icon">🛡️</div>
+        <h3>Defensa</h3>
+        <p>Doctrina militar, estrategias, organización y preparación.</p>
+        <a href="#archivo">EXPLORAR DEPARTAMENTO →</a>
+      </article>
+
+      <article class="department">
+        <span class="number">03</span>
+        <div class="icon">📊</div>
+        <h3>Economía</h3>
+        <p>Mercado, tesoro, comercio y desarrollo económico nacional.</p>
+        <a href="#archivo">EXPLORAR DEPARTAMENTO →</a>
+      </article>
+
+      <article class="department">
+        <span class="number">04</span>
+        <div class="icon">🌐</div>
+        <h3>Diplomacia</h3>
+        <p>Tratados, alianzas, relaciones exteriores y protocolos.</p>
+        <a href="#archivo">EXPLORAR DEPARTAMENTO →</a>
+      </article>
+
+      <article class="department">
+        <span class="number">05</span>
+        <div class="icon">🏛️</div>
+        <h3>Archivo Nacional</h3>
+        <p>Decretos, documentos oficiales, comunicados y memoria histórica.</p>
+        <a href="#archivo">EXPLORAR DEPARTAMENTO →</a>
+      </article>
+
+      <article class="department">
+        <span class="number">06</span>
+        <div class="icon">⚖️</div>
+        <h3>Gobierno</h3>
+        <p>Instituciones, legislación, proyectos y administración pública.</p>
+        <a href="#institucion">EXPLORAR DEPARTAMENTO →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="archivo">
+    <div class="archive">
+      <div class="eyebrow">CENTRO DE INFORMACIÓN</div>
+      <h2>Archivo digital nacional</h2>
+      <p>
+        Un futuro catálogo centralizado para consultar
+        documentos y publicaciones de Colombia.
+      </p>
+
+      <div class="search">
+        <input id="query" type="search"
+          placeholder="Buscar documentos, tratados, manuales...">
+        <button onclick="searchArchive()">CONSULTAR</button>
+      </div>
+
+      <div id="result"></div>
+    </div>
+
+    <div class="info">
+      <div class="info-box">
+        <h3>◈ Memoria nacional</h3>
+        <p>
+          Preservación de documentos y registros que representan
+          la historia institucional de Colombia.
+        </p>
+      </div>
+
+      <div class="info-box">
+        <h3>◈ Acceso institucional</h3>
+        <p>
+          Plataforma proyectada para uso exclusivo de ciudadanos
+          colombianos autorizados.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="institucion">
+    <div class="section-head">
+      <small>REPÚBLICA DE COLOMBIA</small>
+      <h2>El futuro se construye con conocimiento.</h2>
+      <p>
+        Una nación preparada conoce su historia,
+        comprende su presente y planifica su futuro.
+      </p>
+    </div>
+  </section>
+
+
+<section id="archivo-publico" style="max-width:1200px;margin:auto;padding:65px 20px;">
+  <div style="text-align:center;margin-bottom:30px;">
+    <small style="color:#69d9ed;letter-spacing:3px;">ARCHIVO DIGITAL</small>
+    <h2 style="color:#e2bd70;margin:12px 0;">Publicaciones nacionales</h2>
+    <p style="color:#91a3b9;font-size:13px;">
+      Documentación publicada por el gabinete de Colombia.
+    </p>
+  </div>
+
+  <div id="publicDocuments" style="display:grid;gap:15px;">
+    <p style="color:#91a3b9;text-align:center;">
+      Consultando archivo nacional...
+    </p>
+  </div>
+
+  <div style="text-align:center;margin-top:20px;">
+    <button onclick="loadPublicDocuments()"
+      style="padding:12px 20px;background:#e2bd70;color:#071426;border:0;border-radius:5px;font-weight:bold;">
+      ACTUALIZAR ARCHIVO
+    </button>
+  </div>
+</section>
+
+
+  
+</main>
+
+<footer>
+  <strong>BIBLIOTECA NACIONAL DE COLOMBIA</strong>
+  <p>El conocimiento de hoy, la ventaja de mañana.</p>
+  <p>Proyecto institucional independiente · War Era</p>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">×</button>
+    <h2>Acceso ciudadano</h2>
+    <p>
+      Área reservada para ciudadanos colombianos de War Era.
+      La verificación de identidad se incorporará en una
+      futura versión con un sistema de usuarios real.
+    </p>
+
+    <input type="text" placeholder="Usuario de War Era">
+    <input type="text" placeholder="Identificación del jugador">
+
+    <button onclick="requestAccess()">SOLICITAR ACCESO</button>
+    <p id="message" style="margin-top:15px;"></p>
+  </div>
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("open");
+}
+
+function closeMenu() {
+  document.getElementById("nav").classList.remove("open");
+}
+
+function openModal() {
+  document.getElementById("modal").classList.add("active");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("active");
+}
+
+function requestAccess() {
+  document.getElementById("message").textContent =
+    "Demostración: el sistema de registro todavía no está conectado.";
+}
+
+function searchArchive() {
+  const value = document.getElementById("query").value.trim();
+  const result = document.getElementById("result");
+
+  if (!value) {
+    result.textContent = "Introduce un término de búsqueda.";
+    return;
+  }
+
+  result.textContent =
+    "El catálogo documental estará disponible próximamente. Búsqueda: " + value;
+}
+
+document.getElementById("modal").addEventListener("click", function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+
+</body>
+<script type="module" src="./archivo-publico.js"></script>
+</body>
+</body>
+
+
+  
+</html>

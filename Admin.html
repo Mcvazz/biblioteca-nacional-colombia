@@ -1,0 +1,920 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050d1b">
+<title>Centro Administrativo | Colombia</title>
+
+<style>
+:root {
+  --bg:#050d1b;
+  --panel:#0d1c30;
+  --panel2:#132943;
+  --gold:#e2bd70;
+  --cyan:#69d9ed;
+  --white:#edf4ff;
+  --muted:#91a3b9;
+  --red:#bd4569;
+  --green:#56d6a0;
+}
+
+* { box-sizing:border-box;margin:0;padding:0; }
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+
+button,input,select,textarea { font:inherit; }
+
+button { cursor:pointer; }
+
+header {
+  height:70px;
+  padding:0 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#081426;
+  border-bottom:1px solid #e2bd7040;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.flag {
+  width:34px;
+  height:24px;
+  border-radius:3px;
+  overflow:hidden;
+}
+
+.flag div:first-child {height:50%;background:#fcd116;}
+.flag div:nth-child(2) {height:25%;background:#003893;}
+.flag div:last-child {height:25%;background:#ce1126;}
+
+.brand span {
+  display:block;
+  font-size:9px;
+  color:var(--gold);
+  margin-top:4px;
+  letter-spacing:2px;
+}
+
+.header-status {
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:235px 1fr;
+  min-height:calc(100vh - 70px);
+}
+
+aside {
+  background:#081426;
+  border-right:1px solid #e2bd7025;
+  padding:25px 15px;
+}
+
+.profile {
+  padding:17px;
+  background:linear-gradient(140deg,#173452,#0d1c30);
+  border:1px solid #e2bd7040;
+  border-radius:8px;
+  margin-bottom:28px;
+}
+
+.profile-icon {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#e2bd7020;
+  border:1px solid var(--gold);
+  font-size:20px;
+  margin-bottom:12px;
+}
+
+.profile strong {
+  font-size:13px;
+  display:block;
+}
+
+.profile small {
+  display:block;
+  color:var(--gold);
+  margin-top:5px;
+  font-size:10px;
+}
+
+.menu-title {
+  color:#647a94;
+  font-size:9px;
+  letter-spacing:2px;
+  margin:20px 10px 10px;
+}
+
+.menu-item {
+  display:block;
+  width:100%;
+  padding:13px 12px;
+  color:var(--muted);
+  border:0;
+  border-radius:5px;
+  background:transparent;
+  text-align:left;
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+.menu-item:hover,.menu-item.active {
+  color:var(--gold);
+  background:#e2bd7012;
+  border-left:2px solid var(--gold);
+}
+
+main {
+  padding:32px;
+  max-width:1300px;
+  width:100%;
+  margin:auto;
+}
+
+.page { display:none; }
+.page.active { display:block; }
+
+.heading {
+  margin-bottom:27px;
+}
+
+.heading small {
+  color:var(--cyan);
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+.heading h1 {
+  font-size:27px;
+  margin:9px 0;
+}
+
+.heading p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.role-box {
+  background:linear-gradient(120deg,#122943,#0b192b);
+  border:1px solid #e2bd7040;
+  padding:20px;
+  border-radius:8px;
+  margin-bottom:25px;
+}
+
+.role-box label,.field label {
+  display:block;
+  color:var(--gold);
+  font-size:11px;
+  margin-bottom:9px;
+}
+
+.role-box select {
+  width:100%;
+  max-width:450px;
+  background:#071426;
+  color:white;
+  border:1px solid #e2bd7060;
+  padding:12px;
+  border-radius:5px;
+}
+
+.role-box p {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:10px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.stat {
+  padding:21px;
+  background:var(--panel);
+  border:1px solid #e2bd7030;
+  border-radius:8px;
+}
+
+.stat span {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.stat strong {
+  display:block;
+  color:var(--gold);
+  font-size:27px;
+  margin-top:10px;
+}
+
+.panel {
+  background:var(--panel);
+  border:1px solid #e2bd7030;
+  border-radius:8px;
+  padding:23px;
+  margin-bottom:20px;
+}
+
+.panel h2 {
+  font-size:16px;
+  margin-bottom:17px;
+  color:var(--gold);
+}
+
+.field { margin-bottom:17px; }
+
+.field input,.field select,.field textarea {
+  width:100%;
+  padding:13px;
+  background:#071426;
+  color:white;
+  border:1px solid #e2bd7040;
+  border-radius:5px;
+  outline:none;
+}
+
+.field textarea {
+  min-height:120px;
+  resize:vertical;
+}
+
+.field input:focus,.field select:focus,.field textarea:focus {
+  border-color:var(--cyan);
+}
+
+.primary {
+  padding:13px 19px;
+  border:0;
+  border-radius:5px;
+  color:#071426;
+  background:linear-gradient(110deg,#bd9149,#ffe3a0);
+  font-size:11px;
+  font-weight:bold;
+}
+
+.secondary {
+  padding:10px 14px;
+  background:transparent;
+  color:var(--cyan);
+  border:1px solid #69d9ed60;
+  border-radius:5px;
+  font-size:10px;
+}
+
+.danger {
+  padding:9px 12px;
+  background:#bd456915;
+  color:#ff9cb5;
+  border:1px solid #bd456960;
+  border-radius:5px;
+  font-size:10px;
+}
+
+.documents {
+  display:grid;
+  gap:12px;
+}
+
+.document {
+  background:#10243b;
+  border:1px solid #e2bd7030;
+  border-radius:7px;
+  padding:17px;
+}
+
+.document h3 {
+  color:var(--gold);
+  font-size:14px;
+  margin-bottom:7px;
+}
+
+.document p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin:10px 0;
+}
+
+.document small {
+  color:var(--cyan);
+  font-size:10px;
+}
+
+.doc-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+.log-item {
+  border-left:2px solid var(--gold);
+  padding:9px 14px;
+  margin-bottom:13px;
+  background:#ffffff05;
+}
+
+.log-item strong {
+  display:block;
+  font-size:11px;
+  color:var(--white);
+}
+
+.log-item small {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.empty {
+  color:var(--muted);
+  font-size:12px;
+  padding:20px 0;
+}
+
+.notice {
+  padding:14px;
+  background:#69d9ed0b;
+  border:1px solid #69d9ed30;
+  border-radius:6px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin-bottom:20px;
+}
+
+footer {
+  color:#60738a;
+  font-size:10px;
+  text-align:center;
+  padding:25px;
+  border-top:1px solid #e2bd7020;
+}
+
+@media(max-width:850px) {
+  .layout {grid-template-columns:1fr;}
+  aside {
+    border-right:0;
+    border-bottom:1px solid #e2bd7030;
+    padding:13px;
+  }
+  .profile {margin-bottom:12px;}
+  .menu-title {display:none;}
+  .menu-list {
+    display:flex;
+    overflow-x:auto;
+    gap:5px;
+  }
+  .menu-item {
+    white-space:nowrap;
+    width:auto;
+    padding:12px;
+  }
+  main {padding:23px 15px;}
+}
+
+@media(max-width:520px) {
+  .stats {grid-template-columns:1fr;}
+  .heading h1 {font-size:23px;}
+  header {padding:0 13px;}
+  .header-status {font-size:8px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="flag">
+      <div></div><div></div><div></div>
+    </div>
+    <div>
+      BIBLIOTECA NACIONAL
+      <span>CENTRO ADMINISTRATIVO</span>
+    </div>
+  </div>
+  <div class="header-status">● SISTEMA DE PRUEBA</div>
+</header>
+
+<div class="layout">
+
+<aside>
+  <div class="profile">
+    <div class="profile-icon">🏛️</div>
+    <strong id="profileName">Administrador</strong>
+    <small id="profileRole">Presidencia</small>
+  </div>
+
+  <div class="menu-title">ADMINISTRACIÓN</div>
+
+  <div class="menu-list">
+    <button class="menu-item active" onclick="showPage('dashboard',this)">
+      ◈ Panel principal
+    </button>
+    <button class="menu-item" onclick="showPage('publish',this)">
+      ＋ Publicar documento
+    </button>
+    <button class="menu-item" onclick="showPage('documents',this)">
+      ▤ Documentos
+    </button>
+    <button class="menu-item" onclick="showPage('history',this)">
+      ◷ Historial
+    </button>
+    <button class="menu-item" onclick="showPage('settings',this)">
+      ⚙ Configuración
+    </button>
+  </div>
+</aside>
+
+<main>
+
+<!-- PANEL PRINCIPAL -->
+<div class="page active" id="dashboard">
+  <div class="heading">
+    <small>SISTEMA DE GESTIÓN NACIONAL</small>
+    <h1>Centro de administración</h1>
+    <p>Bienvenido al centro de operaciones de la Biblioteca Nacional de Colombia.</p>
+  </div>
+
+  <div class="role-box">
+    <label>SIMULAR CARGO ADMINISTRATIVO</label>
+    <select id="role" onchange="changeRole()">
+      <option value="Presidente">Presidente</option>
+      <option value="Vicepresidente">Vicepresidente</option>
+      <option value="Academia">Ministro de Academia</option>
+      <option value="Defensa">Ministro de Defensa</option>
+      <option value="Economía">Ministro de Economía</option>
+      <option value="Diplomacia">Ministro de Diplomacia</option>
+      <option value="Archivo Nacional">Ministro de Archivo Nacional</option>
+      <option value="Gobierno">Ministro de Gobierno</option>
+    </select>
+    <p id="permissionText">Acceso de prueba: administración de todos los departamentos.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <span>DOCUMENTOS PUBLICADOS</span>
+      <strong id="totalDocs">0</strong>
+    </div>
+    <div class="stat">
+      <span>REGISTROS DE ACTIVIDAD</span>
+      <strong id="totalLogs">0</strong>
+    </div>
+    <div class="stat">
+      <span>DEPARTAMENTOS</span>
+      <strong>06</strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>◈ Estado institucional</h2>
+    <div class="notice">
+      El centro administrativo permite gestionar documentos
+      y consultar la actividad registrada en este dispositivo.
+      Los permisos actuales son una simulación local.
+    </div>
+    <button class="primary" onclick="showPage('publish')">
+      + CREAR PUBLICACIÓN
+    </button>
+  </div>
+</div>
+
+<!-- PUBLICAR -->
+<div class="page" id="publish">
+  <div class="heading">
+    <small>GESTIÓN DOCUMENTAL</small>
+    <h1>Publicar documento</h1>
+    <p>Incorpora una nueva publicación al archivo nacional.</p>
+  </div>
+
+  <div class="notice" id="publishNotice">
+    Selecciona tu departamento para continuar.
+  </div>
+
+  <div class="panel">
+    <form id="documentForm">
+      <div class="field">
+        <label>TÍTULO DEL DOCUMENTO</label>
+        <input id="docTitle" maxlength="100" required
+          placeholder="Ej. Manual de economía nacional">
+      </div>
+
+      <div class="field">
+        <label>DEPARTAMENTO</label>
+        <select id="docDepartment" required>
+          <option value="Academia">Academia</option>
+          <option value="Defensa">Defensa</option>
+          <option value="Economía">Economía</option>
+          <option value="Diplomacia">Diplomacia</option>
+          <option value="Archivo Nacional">Archivo Nacional</option>
+          <option value="Gobierno">Gobierno</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>DESCRIPCIÓN</label>
+        <input id="docDescription" maxlength="250"
+          placeholder="Breve descripción del documento" required>
+      </div>
+
+      <div class="field">
+        <label>CONTENIDO DEL DOCUMENTO</label>
+        <textarea id="docContent" maxlength="12000"
+          placeholder="Escribe aquí el contenido..." required></textarea>
+      </div>
+
+      <button class="primary" type="submit">
+        PUBLICAR EN ARCHIVO
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- DOCUMENTOS -->
+<div class="page" id="documents">
+  <div class="heading">
+    <small>ARCHIVO DIGITAL</small>
+    <h1>Documentos nacionales</h1>
+    <p>Consulta y administra las publicaciones almacenadas.</p>
+  </div>
+
+  <div class="field">
+    <input id="filter" placeholder="Buscar por título o departamento..."
+      oninput="renderDocuments()">
+  </div>
+
+  <div class="documents" id="documentList"></div>
+</div>
+
+<!-- HISTORIAL -->
+<div class="page" id="history">
+  <div class="heading">
+    <small>TRAZABILIDAD</small>
+    <h1>Historial de actividad</h1>
+    <p>Registro local de las acciones administrativas.</p>
+  </div>
+
+  <div class="panel">
+    <div id="historyList"></div>
+  </div>
+</div>
+
+<!-- CONFIGURACIÓN -->
+<div class="page" id="settings">
+  <div class="heading">
+    <small>IDENTIDAD ADMINISTRATIVA</small>
+    <h1>Configuración</h1>
+    <p>Datos de la sesión de prueba.</p>
+  </div>
+
+  <div class="panel">
+    <div class="field">
+      <label>NOMBRE DEL ADMINISTRADOR</label>
+      <input id="adminName" maxlength="60" placeholder="Nombre de usuario">
+    </div>
+
+    <button class="primary" onclick="saveName()">GUARDAR IDENTIDAD</button>
+  </div>
+
+  <div class="panel">
+    <h2>Información del sistema</h2>
+    <div class="notice">
+      Esta versión utiliza almacenamiento local del navegador.
+      No existe todavía un servidor, autenticación real ni
+      sincronización entre dispositivos.
+    </div>
+    <button class="danger" onclick="clearData()">
+      ELIMINAR DATOS DE PRUEBA
+    </button>
+  </div>
+</div>
+
+</main>
+</div>
+
+<footer>
+BIBLIOTECA NACIONAL DE COLOMBIA · CENTRO ADMINISTRATIVO · WAR ERA
+</footer>
+
+<script>
+const STORAGE_DOCS = "bnc_documents_31";
+const STORAGE_LOGS = "bnc_logs_31";
+const STORAGE_NAME = "bnc_admin_name_31";
+const STORAGE_ROLE = "bnc_admin_role_31";
+
+let documents = JSON.parse(localStorage.getItem(STORAGE_DOCS) || "[]");
+let logs = JSON.parse(localStorage.getItem(STORAGE_LOGS) || "[]");
+
+let role = localStorage.getItem(STORAGE_ROLE) || "Presidente";
+let adminName = localStorage.getItem(STORAGE_NAME) || "Administrador";
+
+const departments = [
+  "Academia","Defensa","Economía",
+  "Diplomacia","Archivo Nacional","Gobierno"
+];
+
+function saveData() {
+  localStorage.setItem(STORAGE_DOCS,JSON.stringify(documents));
+  localStorage.setItem(STORAGE_LOGS,JSON.stringify(logs));
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,function(c) {
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    }[c];
+  });
+}
+
+function canManage(department) {
+  return role === "Presidente" ||
+    role === "Vicepresidente" ||
+    role === department;
+}
+
+function logAction(action) {
+  logs.unshift({
+    action:action,
+    user:adminName,
+    role:role,
+    date:new Date().toLocaleString("es-CO")
+  });
+
+  logs = logs.slice(0,100);
+  saveData();
+  updateStats();
+}
+
+function changeRole() {
+  role = document.getElementById("role").value;
+  localStorage.setItem(STORAGE_ROLE,role);
+  updateProfile();
+
+  const message = role === "Presidente" ||
+    role === "Vicepresidente"
+    ? "Permisos de prueba: puedes administrar todos los departamentos."
+    : "Permisos de prueba: solo puedes administrar " + role + ".";
+
+  document.getElementById("permissionText").textContent = message;
+  document.getElementById("publishNotice").textContent = message;
+
+  const department = document.getElementById("docDepartment");
+
+  if (departments.includes(role)) {
+    department.value = role;
+    department.disabled = true;
+  } else {
+    department.disabled = false;
+  }
+
+  renderDocuments();
+}
+
+function updateProfile() {
+  document.getElementById("profileName").textContent = adminName;
+  document.getElementById("profileRole").textContent =
+    role === "Presidente" || role === "Vicepresidente"
+      ? role
+      : "Ministro de " + role;
+
+  document.getElementById("role").value = role;
+}
+
+function updateStats() {
+  document.getElementById("totalDocs").textContent = documents.length;
+  document.getElementById("totalLogs").textContent = logs.length;
+}
+
+function showPage(page,button) {
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.remove("active")
+  );
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".menu-item").forEach(b =>
+    b.classList.remove("active")
+  );
+
+  if (button) button.classList.add("active");
+
+  if (page === "documents") renderDocuments();
+  if (page === "history") renderHistory();
+  if (page === "publish") changeRole();
+}
+
+document.getElementById("documentForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+
+  const title = document.getElementById("docTitle").value.trim();
+  const department = document.getElementById("docDepartment").value;
+  const description = document.getElementById("docDescription").value.trim();
+  const content = document.getElementById("docContent").value.trim();
+
+  if (!canManage(department)) {
+    alert("No tienes permiso para publicar en ese departamento.");
+    return;
+  }
+
+  if (!title || !description || !content) {
+    alert("Completa todos los campos.");
+    return;
+  }
+
+  documents.unshift({
+    id:Date.now().toString(),
+    title:title,
+    department:department,
+    description:description,
+    content:content,
+    author:adminName,
+    role:role,
+    date:new Date().toLocaleString("es-CO")
+  });
+
+  saveData();
+  logAction("Publicó: " + title);
+
+  this.reset();
+  changeRole();
+  alert("Documento guardado en este dispositivo.");
+
+  renderDocuments();
+  showPage("documents");
+});
+
+function renderDocuments() {
+  const list = document.getElementById("documentList");
+  const search = (document.getElementById("filter")?.value || "")
+    .toLowerCase();
+
+  const visible = documents.filter(doc =>
+    (canManage(doc.department)) &&
+    (doc.title + " " + doc.department).toLowerCase().includes(search)
+  );
+
+  if (!visible.length) {
+    list.innerHTML = '<div class="empty">No hay documentos disponibles para esta vista.</div>';
+    return;
+  }
+
+  list.innerHTML = visible.map(doc => `
+    <article class="document">
+      <small>${escapeHTML(doc.department)} · ${escapeHTML(doc.date)}</small>
+      <h3>${escapeHTML(doc.title)}</h3>
+      <p>${escapeHTML(doc.description)}</p>
+      <p>${escapeHTML(doc.content)}</p>
+      <small>Publicado por: ${escapeHTML(doc.author)}</small>
+      <div class="doc-actions">
+        ${canManage(doc.department) ? `
+          <button class="secondary" onclick="editDocument('${doc.id}')">EDITAR</button>
+          <button class="danger" onclick="deleteDocument('${doc.id}')">ELIMINAR</button>
+        ` : ""}
+      </div>
+    </article>
+  `).join("");
+}
+
+function editDocument(id) {
+  const doc = documents.find(d => d.id === id);
+  if (!doc || !canManage(doc.department)) {
+    alert("No tienes permisos para editar este documento.");
+    return;
+  }
+
+  const title = prompt("Nuevo título:",doc.title);
+  if (title === null) return;
+
+  const description = prompt("Nueva descripción:",doc.description);
+  if (description === null) return;
+
+  const content = prompt("Nuevo contenido:",doc.content);
+  if (content === null) return;
+
+  if (!title.trim() || !description.trim() || !content.trim()) {
+    alert("Los campos no pueden quedar vacíos.");
+    return;
+  }
+
+  doc.title = title.trim();
+  doc.description = description.trim();
+  doc.content = content.trim();
+  doc.author = adminName;
+  doc.role = role;
+  doc.date = new Date().toLocaleString("es-CO");
+
+  saveData();
+  logAction("Editó: " + doc.title);
+  renderDocuments();
+}
+
+function deleteDocument(id) {
+  const doc = documents.find(d => d.id === id);
+
+  if (!doc || !canManage(doc.department)) {
+    alert("No tienes permisos para eliminar este documento.");
+    return;
+  }
+
+  if (!confirm("¿Deseas eliminar el documento " + doc.title + "?")) return;
+
+  documents = documents.filter(d => d.id !== id);
+  saveData();
+  logAction("Eliminó: " + doc.title);
+  renderDocuments();
+}
+
+function renderHistory() {
+  const list = document.getElementById("historyList");
+
+  if (!logs.length) {
+    list.innerHTML = '<div class="empty">Todavía no hay actividad registrada.</div>';
+    return;
+  }
+
+  list.innerHTML = logs.map(item => `
+    <div class="log-item">
+      <strong>${escapeHTML(item.action)}</strong>
+      <small>
+        ${escapeHTML(item.user)} · ${escapeHTML(item.role)}
+        · ${escapeHTML(item.date)}
+      </small>
+    </div>
+  `).join("");
+}
+
+function saveName() {
+  const name = document.getElementById("adminName").value.trim();
+
+  if (!name) {
+    alert("Escribe un nombre.");
+    return;
+  }
+
+  adminName = name;
+  localStorage.setItem(STORAGE_NAME,name);
+  updateProfile();
+  logAction("Actualizó su identidad administrativa");
+  alert("Nombre guardado.");
+}
+
+function clearData() {
+  if (!confirm("¿Eliminar todos los documentos y registros locales? Esta acción no se puede deshacer.")) return;
+
+  documents = [];
+  logs = [];
+  saveData();
+  updateStats();
+  renderDocuments();
+  renderHistory();
+  alert("Datos de prueba eliminados.");
+}
+
+document.getElementById("adminName").value = adminName;
+
+updateProfile();
+changeRole();
+updateStats();
+renderDocuments();
+</script>
+
+</body>
+</html>
