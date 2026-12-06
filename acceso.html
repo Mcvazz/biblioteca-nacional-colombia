@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acceso Institucional | BNC</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  display:grid;place-items:center;
+  background:#071426;color:#fff;
+  font-family:Arial,sans-serif;padding:20px
+}
+.panel{
+  width:100%;max-width:430px;
+  padding:35px 25px;text-align:center;
+  background:#102943;border:1px solid #b99552;
+  border-radius:14px
+}
+h1{color:#e2bd70;font-size:23px}
+p{color:#a9bdd2;line-height:1.6;font-size:14px}
+button{
+  width:100%;padding:15px;margin-top:15px;
+  border:0;border-radius:7px;
+  background:#e2bd70;color:#071426;
+  font-weight:bold;font-size:14px
+}
+#resultado{
+  display:none;margin-top:20px;
+  padding:15px;background:#071a2c;
+  border-radius:8px;text-align:left;
+  overflow-wrap:anywhere
+}
+small{color:#69d9ed}
+</style>
+</head>
+<body>
+<div class="panel">
+  <small>BIBLIOTECA NACIONAL DE COLOMBIA</small>
+  <h1>Acceso institucional</h1>
+  <p>Identificación de la cuenta de administración técnica.</p>
+
+  <button id="entrar">CONTINUAR CON GOOGLE</button>
+
+  <div id="resultado">
+    <small>CUENTA IDENTIFICADA</small>
+    <p id="correo"></p>
+    <small>IDENTIFICADOR UID</small>
+    <p id="uid"></p>
+    <button id="salir">CERRAR SESIÓN</button>
+  </div>
+
+  <p id="estado">Esperando autenticación...</p>
+</div>
+
+<script type="module">
+import { auth } from "./firebase.js";
+
+import {
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const estado = document.getElementById("estado");
+const resultado = document.getElementById("resultado");
+const botonEntrar = document.getElementById("entrar");
+const botonSalir = document.getElementById("salir");
+
+botonEntrar.onclick = async () => {
+  try {
+    estado.textContent = "Conectando con Google...";
+
+    const proveedor = new GoogleAuthProvider();
+
+    await signInWithPopup(auth, proveedor);
+
+  } catch (error) {
+    console.error(error);
+    estado.textContent = "Error: " + error.message;
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  if (user) {
+    document.getElementById("correo").textContent =
+      user.email || "Sin correo";
+
+    document.getElementById("uid").textContent =
+      user.uid;
+
+    resultado.style.display = "block";
+    botonEntrar.style.display = "none";
+
+    estado.textContent =
+      "Cuenta identificada correctamente.";
+
+  } else {
+    resultado.style.display = "none";
+    botonEntrar.style.display = "block";
+
+    estado.textContent = "Esperando autenticación...";
+  }
+});
+
+botonSalir.onclick = async () => {
+  try {
+    await signOut(auth);
+    estado.textContent = "Sesión cerrada correctamente.";
+  } catch (error) {
+    estado.textContent = "Error al cerrar sesión: " + error.message;
+  }
+};
+</script>
+
+
+</body>
+</html>
